@@ -1,0 +1,46 @@
+name: Release
+
+# HACS installs from the zip attached to each release (hacs.json: zip_release +
+# filename) and shows that asset's download count. GitHub does not count
+# downloads of the auto-generated source archives.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to build and attach the zip for (e.g. v1.1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    name: Build and attach the zip
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - name: Check that the manifest version matches the tag
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("custom_components/garmin_livetrack/manifest.json"))["version"])')
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::manifest.json says $version but the tag is $TAG"
+            exit 1
+          fi
+      - name: Zip the integration
+        run: |
+          cd custom_components/garmin_livetrack
+          zip -r "$GITHUB_WORKSPACE/garmin_livetrack.zip" . -x "*/__pycache__/*" "__pycache__/*" "*.pyc"
+      - name: Check the zip layout
+        run: |
+          # HACS unpacks the zip straight into custom_components/garmin_livetrack/
+          unzip -l garmin_livetrack.zip | grep -q " manifest.json$"
+      - name: Attach the zip to the release
+        run: gh release upload "$TAG" garmin_livetrack.zip --clobber --repo "$GITHUB_REPOSITORY"

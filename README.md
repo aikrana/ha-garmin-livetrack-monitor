@@ -4,6 +4,7 @@
 [![Validate](https://github.com/aikrana/ha-garmin-livetrack-monitor/actions/workflows/validate.yml/badge.svg)](https://github.com/aikrana/ha-garmin-livetrack-monitor/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/aikrana/ha-garmin-livetrack-monitor)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/aikrana/ha-garmin-livetrack-monitor)](https://github.com/aikrana/ha-garmin-livetrack-monitor/releases)
+[![Downloads](https://img.shields.io/github/downloads/aikrana/ha-garmin-livetrack-monitor/total)](https://github.com/aikrana/ha-garmin-livetrack-monitor/releases)
 
 A Home Assistant custom integration that automatically detects and monitors Garmin LiveTrack sessions in real-time, with multi-person support.
 
@@ -37,7 +38,7 @@ This integration encapsulates all of that complexity internally. When Garmin mak
 
 ### Manual
 
-1. Copy `custom_components/garmin_livetrack/` into your Home Assistant `config/custom_components/` directory
+1. Download `garmin_livetrack.zip` from the [latest release](https://github.com/aikrana/ha-garmin-livetrack-monitor/releases/latest) and unpack it into `config/custom_components/garmin_livetrack/` (or copy the `custom_components/garmin_livetrack/` folder of this repository there)
 2. Restart Home Assistant
 
 ## Prerequisites

@@ -2,6 +2,12 @@
 
 All notable changes to this integration will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] — 2026-12-02
+
+### Changed
+
+- HACS now installs the integration from `garmin_livetrack.zip`, attached to each release, instead of the repository archive. The integration itself is unchanged.
+
 ## [1.1.0] — 2026-11-16
 
 ### Added
