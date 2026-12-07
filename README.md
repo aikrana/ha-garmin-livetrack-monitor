@@ -1,6 +1,6 @@
 # Garmin LiveTrack Monitor
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Validate](https://github.com/aikrana/ha-garmin-livetrack-monitor/actions/workflows/validate.yml/badge.svg)](https://github.com/aikrana/ha-garmin-livetrack-monitor/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/aikrana/ha-garmin-livetrack-monitor)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/aikrana/ha-garmin-livetrack-monitor)](https://github.com/aikrana/ha-garmin-livetrack-monitor/releases)
@@ -29,9 +29,13 @@ This integration encapsulates all of that complexity internally. When Garmin mak
 
 ## Installation
 
-### HACS (Recommended)
+### Marketplace (Recommended)
 
-1. Open HACS → Integrations → ⋮ → **Custom repositories**
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aikrana&repository=ha-garmin-livetrack-monitor&category=integration)
+
+The badge opens this repository in the Marketplace of your Home Assistant — the panel called **HACS** before Home Assistant 2026.11; the link works with either. Download it there and restart Home Assistant. To add it by hand instead:
+
+1. Open the Marketplace (or HACS) → ⋮ → **Custom repositories**
 2. Add `https://github.com/aikrana/ha-garmin-livetrack-monitor` with category **Integration**
 3. Search for and install **Garmin LiveTrack Monitor**
 4. Restart Home Assistant

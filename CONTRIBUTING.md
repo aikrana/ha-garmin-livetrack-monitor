@@ -43,4 +43,4 @@ New languages are welcome. Copy `translations/en.json`, rename to your language 
 1. Bump `version` in `custom_components/garmin_livetrack/manifest.json`.
 2. Update `CHANGELOG.md`.
 3. Tag the commit: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-4. Create a GitHub Release from the tag, paste the matching CHANGELOG entry as release notes. HACS picks up the new release automatically.
+4. Create a GitHub Release from the tag, paste the matching CHANGELOG entry as release notes. The Marketplace (HACS) picks up the new release automatically.
